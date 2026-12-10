@@ -4,6 +4,8 @@
 
 Given a protein sequence, can we detect whether it is an enzyme and predict its main Enzyme Commission (EC) class? We compared sequence encodings and classical classifiers, then trained two feed-forward networks on ProtT5 embeddings. Each network uses its own PCA to reduce 1,024 dimensions to 128. The combined model returns 0 for a predicted non-enzyme or a single EC class from 1 to 7.
 
+**Project report:** [Prediction of enzymatic activity (PDF)](docs/project_report.pdf) — Original academic report covering methodology, model development, experimental results and limitations.
+
 ## Experiments and results
 
 | Experiment | Code and model selection | Historical evaluation |
