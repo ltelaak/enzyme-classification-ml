@@ -88,9 +88,16 @@ the original project and is outside the verified reproduction scope.
 Full retraining and fresh ProtT5 embedding generation have not
 been rerun as part of the portfolio preparation.
 
-## Authors and contributions
+## Authors and Contributions
 
-This project was developed collaboratively by Neo Mehmedinovic, Luis Telaak, David H. Nar and Daniel Poock. The models, evaluation and results are a team achievement.
+This project was developed collaboratively by:
+
+- [Luis Telaak](https://github.com/ltelaak)
+- [Neo Mehmedinovic](https://github.com/Neo-Meh)
+- [David H. Nar](https://github.com/davidav4000)
+- [Daniel Poock](https://github.com/poockdaniel)
+
+The models, evaluation and results are a team achievement.
 
 Luis's project work included dataset preparation, neural network architecture development and experiment tracking with Weights & Biases.
 
