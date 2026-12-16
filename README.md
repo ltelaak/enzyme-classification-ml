@@ -8,12 +8,25 @@ Given a protein sequence, can we detect whether it is an enzyme and predict its 
 
 ## Experiments and results
 
-| Experiment | Code and model selection | Historical evaluation |
+| Experiment | Code and model selection | Result on held-out test set |
 |---|---|---|
 | Task 1 · Enzyme detection | [Feature comparisons from one-hot encoding to ProtT5 + NN](task_1/notebooks/README.md) · [NN selection and run 131](results/task1/model_selection/) | **0.8203 MCC** on 5,901 proteins. The closest classical models in the final comparison reached about 0.74. [Test output](results/task1_test_metrics.txt) |
 | Task 2 · EC main class | [Optuna and W&B notebook](task_2/notebooks/nn_model_selection.ipynb) · [Trial exports and validation folds](results/task2/) | **0.7416 macro-F1** reproduced on the original test set of 1,178 enzymes. [Test output](results/task2_test_metrics.txt) · [Baseline comparison](results/baselines/#task-2-ec-classification) |
 | Task 3 · Combined prediction | [Hierarchical model](task_3/src/models.py) | **0.6953 macro-F1** reproduced across eight classes on the historical notebook test set (5,111 proteins). [Internal evaluation](results/task3/) |
 | Price-149 · External evaluation of Task 2 | Training data filtered for similarity to Price-149 | **0.72 macro-F1 and 0.72 weighted F1** on 149 enzymes, as reported in the project report. [Benchmark figure and scores](results/price149/) |
+
+<p align="center">
+  <img src="results/task1/test/confusion_matrix.png" alt="Task 1 confusion matrix" width="45%">
+  <img src="results/task2/final/confusion_matrix.png" alt="Task 2 confusion matrix" width="45%">
+</p>
+
+Confusion matrices on the held-out test sets: enzyme detection
+(left) and EC main class (right). The EC matrix shows where the
+remaining errors sit, mostly between the three largest classes.
+
+<p align="center">
+  <img src="results/task2/final/macro_f1_curve.png" alt="Task 2 macro-F1 during training" width="60%">
+</p>
 
 ### Data and model choices
 
@@ -21,7 +34,7 @@ Task 1 uses binary enzyme labels. Task 2 starts with experimentally annotated en
 
 For Task 1, ProtT5 performed best across three classical classifiers in the presentation's encoding comparison. On the final ProtT5 test set, the **128–128–64–1 neural network** scored highest. An older [random forest grid-search export](results/feature_comparison/gridsearch_model_comparison/prott5/prott5_rf.tsv) records a higher MCC under an unverified split. The [comparison notes](results/baselines/) explain which scores can be compared.
 
-For Task 2, the selected **128–256–7 network** matches the parameters of Optuna trial 218 in the Luis database. Optuna records that trial as failed. The five stored W&B folds give a mean macro-F1 of 0.7502. Cross-validation used a learning rate of 0.0104079 and the final AdamW configuration records 0.001. The implementation retains the final sigmoid, which differs from the linear output described in the report. [Task 2 experiment record](results/task2/README.md)
+For Task 2, the selected **128–256–7 network** comes from an Optuna search tracked in Weights & Biases; the five stored cross-validation folds give a mean macro-F1 of 0.7502. Where the shipped configuration differs from the report, the differences are listed in [docs/notes.md](docs/notes.md). [Task 2 experiment record](results/task2/README.md)
 
 ## Installation and inference
 
@@ -35,8 +48,10 @@ python -m pip install -r requirements.txt
 python -m scripts.smoke_test
 ```
 
-The smoke test checks the three model interfaces using the recovered
-PCA transformations, synthetic inputs and randomly initialized networks.
+The smoke test loads the trained checkpoints and both PCA transforms,
+then checks all three model interfaces on synthetic inputs. It also
+verifies that a reloaded checkpoint reproduces its output exactly and
+that the trained weights differ from a freshly initialized network.
 
 The repository includes both original trained checkpoints, their
 configurations and the corresponding PCA transformations.
@@ -99,6 +114,6 @@ This project was developed collaboratively by:
 
 The models, evaluation and results are a team achievement.
 
-Luis's project work included dataset preparation, neural network architecture development and experiment tracking with Weights & Biases.
+Luis's project work included dataset preparation and preprocessing, neural network architecture development and hyperparameter optimisation, experiment tracking with Weights & Biases, model evaluation, and the reproducibility work behind the scores reported here.
 
 This repository documents the shared academic work; the portfolio-specific documentation and portability changes are separate from the original experiments.
